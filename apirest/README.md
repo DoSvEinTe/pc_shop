@@ -1,57 +1,32 @@
+No puedo generar un archivo directamente, pero aquí tienes el **texto completo y listo** para que lo copies y lo pegues en tu archivo `README.md`.
+
+Simplemente copia todo el contenido del bloque de código de abajo.
+
+````markdown
 # API REST - PC Shop
 
-Esta documentación describe la API REST del sistema PC Shop, que proporciona acceso programático a todas las funcionalidades del sistema de inventario y ventas.
+Bienvenido a la documentación de la API REST para el sistema de PC Shop. Esta API proporciona acceso programático a todas las funcionalidades del sistema de inventario y ventas.
+
+## 🚀 URL Base
+
+Todas las URLs de los endpoints comienzan con el siguiente prefijo:
+`http://localhost:8000/apirest/`
+
+---
 
 ## 🔐 Autenticación
 
-La API utiliza **JWT (JSON Web Tokens)** para la autenticación. Todos los endpoints (excepto registro y login) requieren autenticación.
+La API utiliza **JWT (JSON Web Tokens)** para la autenticación. Todos los endpoints (excepto registro y login) requieren un token de acceso.
 
-### Obtener Token
+### 1. Registrar un Nuevo Usuario
 
 ```bash
-POST /api/auth/login/
-Content-Type: application/json
+POST /apirest/auth/register/
+````
 
-{
-    "username": "tu_usuario",
-    "password": "tu_contraseña"
-}
-```
+**Cuerpo (JSON):**
 
-**Respuesta:**
 ```json
-{
-    "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
-    "refresh": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
-}
-```
-
-### Uso del Token
-
-Incluir en el header de todas las peticiones:
-```
-Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...
-```
-
-### Renovar Token
-
-```bash
-POST /api/auth/refresh/
-Content-Type: application/json
-
-{
-    "refresh": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
-}
-```
-
-## 👤 Registro de Usuarios
-
-### Crear Usuario
-
-```bash
-POST /api/auth/register/
-Content-Type: application/json
-
 {
     "username": "nuevo_usuario",
     "password": "contraseña123",
@@ -62,413 +37,265 @@ Content-Type: application/json
 }
 ```
 
-## 📦 Inventario
-
-### Marcas
+### 2\. Obtener Token (Login)
 
 ```bash
-# Listar marcas
-GET /api/marcas/
-
-# Crear marca
-POST /api/marcas/
-{
-    "nombre": "Nueva Marca"
-}
-
-# Obtener marca específica
-GET /api/marcas/{id}/
-
-# Actualizar marca
-PUT /api/marcas/{id}/
-{
-    "nombre": "Marca Actualizada"
-}
-
-# Eliminar marca
-DELETE /api/marcas/{id}/
-
-# Productos de una marca
-GET /api/marcas/{id}/productos/
+POST /apirest/auth/login/
 ```
 
-### Proveedores
+**Cuerpo (JSON):**
 
-```bash
-# Listar proveedores (con búsqueda)
-GET /api/proveedores/
-GET /api/proveedores/?search=nombre_proveedor
-
-# Crear proveedor
-POST /api/proveedores/
-{
-    "nombre": "Nuevo Proveedor",
-    "telefono": "+56912345678",
-    "email": "proveedor@email.com"
-}
-
-# Obtener proveedor específico
-GET /api/proveedores/{id}/
-
-# Actualizar proveedor
-PUT /api/proveedores/{id}/
-
-# Eliminar proveedor
-DELETE /api/proveedores/{id}/
-
-# Productos de un proveedor
-GET /api/proveedores/{id}/productos/
-```
-
-### Categorías
-
-```bash
-# Listar categorías
-GET /api/categorias/
-
-# Crear categoría
-POST /api/categorias/
-{
-    "nombre": "Nueva Categoría",
-    "descripcion": "Descripción de la categoría"
-}
-
-# Productos de una categoría
-GET /api/categorias/{id}/productos/
-```
-
-### Productos
-
-```bash
-# Listar productos (con filtros)
-GET /api/productos/
-GET /api/productos/?search=nombre_producto
-GET /api/productos/?marca=1&proveedor=2
-GET /api/productos/?precio_min=100&precio_max=1000
-GET /api/productos/?categoria=1
-
-# Crear producto
-POST /api/productos/
-{
-    "nombre": "Nuevo Producto",
-    "precio": "299.99",
-    "descripcion": "Descripción del producto",
-    "marca": 1,
-    "proveedor": 2,
-    "categoria": 3
-}
-
-# Obtener producto específico
-GET /api/productos/{id}/
-
-# Actualizar producto
-PUT /api/productos/{id}/
-
-# Eliminar producto
-DELETE /api/productos/{id}/
-
-# Estadísticas de productos
-GET /api/productos/estadisticas/
-```
-
-**Respuesta de estadísticas:**
 ```json
 {
-    "total_productos": 150,
-    "precio_promedio": 299.99,
-    "total_marcas": 25,
-    "total_proveedores": 15,
-    "total_categorias": 8
+    "username": "tu_usuario",
+    "password": "tu_contraseña"
 }
 ```
 
-## 💰 Ventas
+**Respuesta (JSON):**
 
-### Clientes
-
-```bash
-# Listar clientes (con búsqueda)
-GET /api/clientes/
-GET /api/clientes/?search=nombre_cliente
-
-# Crear cliente
-POST /api/clientes/
-{
-    "rut": "12345678-9",
-    "nombre": "Juan",
-    "apellido": "Pérez",
-    "email": "juan@email.com",
-    "telefono": "+56912345678",
-    "direccion": "Calle Falsa 123"
-}
-
-# Obtener cliente específico
-GET /api/clientes/{id}/
-
-# Compras de un cliente
-GET /api/clientes/{id}/compras/
-```
-
-### Ventas
-
-```bash
-# Listar ventas (con filtros)
-GET /api/ventas/
-GET /api/ventas/?vendedor=1
-GET /api/ventas/?cliente=2
-GET /api/ventas/?fecha_desde=2024-01-01&fecha_hasta=2024-12-31
-
-# Crear venta
-POST /api/ventas/
-{
-    "cliente": 1,
-    "producto": 5,
-    "cantidad": 2
-}
-
-# Obtener venta específica
-GET /api/ventas/{id}/
-
-# Estadísticas de ventas
-GET /api/ventas/estadisticas/
-```
-
-**Respuesta de estadísticas:**
 ```json
 {
-    "total_ventas": 450,
-    "total_ingresos": 125000.00,
-    "promedio_venta": 277.78,
-    "total_clientes": 89
+    "access": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+    "refresh": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
 }
 ```
 
-## 🔍 Búsquedas y Filtros
+### 3\. Usar el Token de Acceso
 
-### Productos
-- `?search=texto` - Busca en nombre y descripción
-- `?marca=id` - Filtra por marca
-- `?proveedor=id` - Filtra por proveedor
-- `?categoria=id` - Filtra por categoría
-- `?precio_min=valor` - Precio mínimo
-- `?precio_max=valor` - Precio máximo
+Debes incluir el token `access` en el *header* de todas las peticiones protegidas:
 
-### Proveedores
-- `?search=texto` - Busca en nombre y email
+`Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...`
 
-### Clientes
-- `?search=texto` - Busca en nombre, apellido, RUT y email
+### 4\. Renovar Token de Acceso
 
-### Ventas
-- `?vendedor=id` - Filtra por vendedor
-- `?cliente=id` - Filtra por cliente
-- `?producto=id` - Filtra por producto
-- `?fecha_desde=YYYY-MM-DD` - Desde fecha
-- `?fecha_hasta=YYYY-MM-DD` - Hasta fecha
+```bash
+POST /apirest/auth/refresh/
+```
+
+**Cuerpo (JSON):**
+
+```json
+{
+    "refresh": "tu_token_de_refresco"
+}
+```
+
+-----
+
+## 📖 Referencia de Endpoints
+
+### 👤 Usuarios
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/apirest/usuarios/` | Lista todos los usuarios. |
+| `GET` | `/apirest/usuarios/{id}/` | Obtiene un usuario específico. |
+
+### 📦 Inventario
+
+#### Marcas
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/apirest/marcas/` | Lista todas las marcas. |
+| `POST` | `/apirest/marcas/` | Crea una nueva marca. |
+| `GET` | `/apirest/marcas/{id}/` | Obtiene una marca específica. |
+| `PUT` | `/apirest/marcas/{id}/` | Actualiza una marca específica. |
+| `DELETE` | `/apirest/marcas/{id}/` | Elimina una marca específica. |
+| `GET` | `/apirest/marcas/{id}/productos/` | Lista los productos de una marca. |
+
+#### Proveedores
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/apirest/proveedores/` | Lista todos los proveedores. |
+| `POST` | `/apirest/proveedores/` | Crea un nuevo proveedor. |
+| `GET` | `/apirest/proveedores/{id}/` | Obtiene un proveedor específico. |
+| `PUT` | `/apirest/proveedores/{id}/` | Actualiza un proveedor específico. |
+| `DELETE` | `/apirest/proveedores/{id}/` | Elimina un proveedor específico. |
+| `GET` | `/apirest/proveedores/{id}/productos/`| Lista los productos de un proveedor. |
+
+#### Categorías
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/apirest/categorias/` | Lista todas las categorías. |
+| `POST` | `/apirest/categorias/` | Crea una nueva categoría. |
+| `GET` | `/apirest/categorias/{id}/` | Obtiene una categoría específica. |
+| `PUT` | `/apirest/categorias/{id}/` | Actualiza una categoría específica. |
+| `DELETE` | `/apirest/categorias/{id}/` | Elimina una categoría específica. |
+| `GET` | `/apirest/categorias/{id}/productos/`| Lista los productos de una categoría. |
+
+#### Productos
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/apirest/productos/` | Lista todos los productos. |
+| `POST` | `/apirest/productos/` | Crea un nuevo producto. |
+| `GET` | `/apirest/productos/{id}/` | Obtiene un producto específico. |
+| `PUT` | `/apirest/productos/{id}/` | Actualiza un producto específico. |
+| `DELETE` | `/apirest/productos/{id}/` | Elimina un producto específico. |
+| `GET` | `/apirest/productos/estadisticas/` | Obtiene estadísticas de productos. |
+
+### 💰 Ventas
+
+#### Clientes
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/apirest/clientes/` | Lista todos los clientes. |
+| `POST` | `/apirest/clientes/` | Crea un nuevo cliente. |
+| `GET` | `/apirest/clientes/{id}/` | Obtiene un cliente específico. |
+| `PUT` | `/apirest/clientes/{id}/` | Actualiza un cliente específico. |
+| `DELETE` | `/apirest/clientes/{id}/` | Elimina un cliente específico. |
+| `GET` | `/apirest/clientes/{id}/compras/` | Lista las compras de un cliente. |
+
+#### Ventas
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/apirest/ventas/` | Lista todas las ventas. |
+| `POST` | `/apirest/ventas/` | Crea una nueva venta. |
+| `GET` | `/apirest/ventas/{id}/` | Obtiene una venta específica. |
+| `PUT` | `/apirest/ventas/{id}/` | Actualiza una venta específica. |
+| `DELETE` | `/apirest/ventas/{id}/` | Elimina una venta específica. |
+| `GET` | `/apirest/ventas/estadisticas/` | Obtiene estadísticas de ventas. |
+
+#### Detalles de Venta
+
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/apirest/detalle-ventas/` | Lista todos los detalles de venta. |
+| `POST` | `/apirest/detalle-ventas/` | Crea un nuevo detalle de venta. |
+| `GET` | `/apirest/detalle-ventas/{id}/` | Obtiene un detalle específico. |
+| `PUT` | `/apirest/detalle-ventas/{id}/` | Actualiza un detalle específico. |
+| `DELETE` | `/apirest/detalle-ventas/{id}/` | Elimina un detalle específico. |
+
+-----
+
+## 🔍 Búsquedas y Filtros (Query Parameters)
+
+Añade estos parámetros al final de las URLs de listado (ej. `/apirest/productos/?search=laptop`).
+
+| Endpoint | Parámetro | Descripción |
+| :--- | :--- | :--- |
+| **Productos** | `?search=texto` | Busca en nombre y descripción. |
+| | `?marca=id` | Filtra por ID de marca. |
+| | `?proveedor=id` | Filtra por ID de proveedor. |
+| | `?categoria=id` | Filtra por ID de categoría. |
+| | `?precio_min=valor`| Filtra por precio mínimo. |
+| | `?precio_max=valor`| Filtra por precio máximo. |
+| **Proveedores** | `?search=texto` | Busca en nombre y email. |
+| **Clientes** | `?search=texto` | Busca en nombre, apellido, RUT y email. |
+| **Ventas** | `?vendedor=id` | Filtra por ID de vendedor. |
+| | `?cliente=id` | Filtra por ID de cliente. |
+| | `?producto=id` | Filtra por ID de producto. |
+| | `?fecha_desde=YYYY-MM-DD`| Filtra por fecha de inicio. |
+| | `?fecha_hasta=YYYY-MM-DD`| Filtra por fecha de fin. |
+| **Detalle-Ventas**| `?venta=id` | Filtra por ID de venta. |
+
+-----
 
 ## 📊 Paginación
 
-Todas las listas utilizan paginación automática. La respuesta incluye:
+Todas las respuestas de listado (GET) están paginadas. La respuesta incluirá un objeto con las siguientes claves:
 
 ```json
 {
-    "count": 150,
-    "next": "http://api.example.com/api/productos/?page=2",
+    "count": 120,
+    "next": "http://localhost:8000/apirest/productos/?page=2",
     "previous": null,
-    "results": [...]
+    "results": [
+        ... // Aquí viene la lista de objetos
+    ]
 }
 ```
 
-## ⚠️ Códigos de Respuesta
+-----
 
-- `200` - OK
-- `201` - Creado
-- `400` - Solicitud incorrecta
-- `401` - No autenticado
-- `403` - Sin permisos
-- `404` - No encontrado
-- `500` - Error del servidor
+## ⚠️ Códigos de Respuesta Comunes
 
-## 🛠️ Ejemplos de Uso
+| Código | Significado |
+| :--- | :--- |
+| `200 OK` | La solicitud fue exitosa. |
+| `201 Created` | El recurso fue creado exitosamente. |
+| `204 No Content` | El recurso fue eliminado exitosamente. |
+| `400 Bad Request`| La solicitud está mal formada (ej. falta un campo). |
+| `401 Unauthorized`| No autenticado (falta token o es inválido). |
+| `403 Forbidden` | No tienes permisos para esta acción. |
+| `404 Not Found` | El recurso o la URL no fue encontrado. |
 
-### Ejemplo con cURL
+-----
+
+## 🛠️ Ejemplo de Uso (cURL)
+
+Un flujo de trabajo completo usando cURL en la terminal.
+
+**1. Registrar un usuario (opcional)**
 
 ```bash
-# 1. Obtener token
-curl -X POST http://localhost:8000/api/auth/login/ \
-  -H "Content-Type: application/json" \
-  -d '{"username":"admin","password":"admin123"}'
-
-# 2. Usar token para obtener productos
-curl -X GET http://localhost:8000/api/productos/ \
-  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
-
-# 3. Crear producto
-curl -X POST http://localhost:8000/api/productos/ \
-  -H "Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..." \
+curl -X POST http://localhost:8000/apirest/auth/register/ \
   -H "Content-Type: application/json" \
   -d '{
-    "nombre":"Laptop HP",
-    "precio":"899.99",
-    "descripcion":"Laptop HP Pavilion",
-    "marca":1,
-    "proveedor":2,
-    "categoria":3
+    "username":"admin",
+    "password":"admin123",
+    "password_confirm":"admin123",
+    "email":"admin@pcshop.com"
   }'
 ```
 
-### Ejemplo con Python
+**2. Obtener el Token de Acceso**
 
-```python
-import requests
-
-# Configuración
-BASE_URL = 'http://localhost:8000/api'
-credentials = {'username': 'admin', 'password': 'admin123'}
-
-# Obtener token
-response = requests.post(f'{BASE_URL}/auth/login/', json=credentials)
-token = response.json()['access']
-
-# Headers con autenticación
-headers = {'Authorization': f'Bearer {token}'}
-
-# Obtener productos
-productos = requests.get(f'{BASE_URL}/productos/', headers=headers)
-print(productos.json())
-
-# Crear cliente
-nuevo_cliente = {
-    'rut': '12345678-9',
-    'nombre': 'Juan',
-    'apellido': 'Pérez',
-    'email': 'juan@email.com'
-}
-response = requests.post(f'{BASE_URL}/clientes/', json=nuevo_cliente, headers=headers)
-print(response.json())
+```bash
+curl -X POST http://localhost:8000/apirest/auth/login/ \
+  -H "Content-Type: application/json" \
+  -d '{"username":"admin","password":"admin123"}'
 ```
 
-### Ejemplo con JavaScript
+*Copia el token "access" de la respuesta.*
 
-```javascript
-// Configuración
-const BASE_URL = 'http://localhost:8000/api';
+**3. Almacenar el Token (conceptual)**
 
-// Obtener token
-async function login(username, password) {
-    const response = await fetch(`${BASE_URL}/auth/login/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
-    });
-    const data = await response.json();
-    localStorage.setItem('token', data.access);
-    return data.access;
-}
+```bash
+# (En Mac/Linux)
+export TOKEN="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
 
-// Función genérica para API
-async function apiCall(endpoint, method = 'GET', data = null) {
-    const token = localStorage.getItem('token');
-    const config = {
-        method,
-        headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json'
-        }
-    };
-    
-    if (data) {
-        config.body = JSON.stringify(data);
-    }
-    
-    const response = await fetch(`${BASE_URL}${endpoint}`, config);
-    return await response.json();
-}
-
-// Usar la API
-async function ejemplo() {
-    // Login
-    await login('admin', 'admin123');
-    
-    // Obtener productos
-    const productos = await apiCall('/productos/');
-    console.log(productos);
-    
-    // Crear venta
-    const nuevaVenta = {
-        cliente: 1,
-        producto: 5,
-        cantidad: 2
-    };
-    const venta = await apiCall('/ventas/', 'POST', nuevaVenta);
-    console.log(venta);
-}
+# (En Windows CMD)
+set TOKEN="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9..."
 ```
 
-## 🚀 Instalación y Configuración
+**4. Obtener Productos (Usando el Token)**
 
-### Requisitos
-- Django 4.2+
-- Django REST Framework 3.14+
-- djangorestframework-simplejwt 5.2+
-
-### Configuración en settings.py
-
-```python
-INSTALLED_APPS = [
-    # ...
-    'rest_framework',
-    'rest_framework_simplejwt',
-    'apirest',
-]
-
-REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
-    ),
-    'DEFAULT_PERMISSION_CLASSES': (
-        'rest_framework.permissions.IsAuthenticated',
-    ),
-}
-
-from datetime import timedelta
-SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=7),
-}
+```bash
+curl -X GET http://localhost:8000/apirest/productos/ \
+  -H "Authorization: Bearer $TOKEN"
 ```
 
-### URLs principales
+**5. Crear una Marca (Usando el Token)**
 
-```python
-# urls.py
-urlpatterns = [
-    # ...
-    path('api/', include(('apirest.urls', 'apirest'), namespace='api')),
-]
+```bash
+curl -X POST http://localhost:8000/apirest/marcas/ \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"nombre":"Nueva Marca de Ejemplo"}'
 ```
 
-## 📝 Notas Importantes
+**6. Crear un Producto (Usando el Token y la Marca creada)**
 
-1. **Seguridad**: Todos los endpoints requieren autenticación JWT excepto registro y login
-2. **CORS**: Configurar apropiadamente para aplicaciones frontend
-3. **Throttling**: Considerar implementar limitación de velocidad en producción  
-4. **Logs**: La API registra automáticamente todas las operaciones
-5. **Testing**: Incluye suite completa de tests unitarios
+```bash
+# Asumiendo que la marca creada tiene el ID 1
+curl -X POST http://localhost:8000/apirest/productos/ \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "nombre":"Producto de Ejemplo",
+    "precio":"199.99",
+    "marca":1,
+    "proveedor":1,
+    "categoria":1
+  }'
+```
 
-## 🔧 Troubleshooting
-
-### Error 401 - Unauthorized
-- Verificar que el token JWT esté incluido en el header
-- Verificar que el token no haya expirado
-- Verificar formato: `Authorization: Bearer <token>`
-
-### Error 400 - Bad Request  
-- Verificar formato JSON de los datos enviados
-- Verificar que todos los campos requeridos estén presentes
-- Revisar validaciones específicas del modelo
-
-### Error 404 - Not Found
-- Verificar que la URL sea correcta
-- Verificar que el recurso exista (ID válido)
-- Verificar que el usuario tenga permisos para ver el recurso
+```
+```
