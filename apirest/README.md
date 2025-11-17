@@ -1,7 +1,3 @@
-No puedo generar un archivo directamente, pero aquí tienes el **texto completo y listo** para que lo copies y lo pegues en tu archivo `README.md`.
-
-Simplemente copia todo el contenido del bloque de código de abajo.
-
 ````markdown
 # API REST - PC Shop
 
